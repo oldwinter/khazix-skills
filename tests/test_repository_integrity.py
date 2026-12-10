@@ -25,7 +25,7 @@ class RepositoryIntegrityTests(unittest.TestCase):
             "scripts/test_readme_install_names.py",
             "hv-analysis/scripts/test_pdf_secondary_contrast.py",
             "storage-analyzer/scripts/test_scan_unsupported_platform.py",
-            "neat-freak/evals/validate.py",
+            "tests/evals/neat-freak/validate.py",
             "scripts/validate_repository.py",
         ):
             with self.subTest(script=relative):
@@ -33,7 +33,7 @@ class RepositoryIntegrityTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_neat_validator_rejects_optimized_mode(self):
-        result = self.run_script("neat-freak/evals/validate.py", "-O")
+        result = self.run_script("tests/evals/neat-freak/validate.py", "-O")
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("must run without Python -O", result.stdout + result.stderr)
 

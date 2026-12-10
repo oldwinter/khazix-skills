@@ -1,17 +1,18 @@
 {
   "name": "khazix-skills",
-  "description": "数字生命卡兹克开源的 AI Skills 合集：leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer。",
+  "description": "数字生命卡兹克开源的 AI Skills 合集：agent-cast、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer。",
   "owner": {
     "name": "KKKKhazix"
   },
   "plugins": [
     {
       "name": "khazix-skills",
-      "description": "Six practical skills for research, writing, project closeout and storage analysis.",
-      "version": "1.2.0",
+      "description": "七个实用 Skill，涵盖多 Agent 协作、目标设定、调研、写作、项目收尾和磁盘分析。",
+      "version": "1.4.3",
       "source": "./",
       "strict": false,
       "skills": [
+        "./agent-cast",
         "./leader",
         "./storage-analyzer",
         "./aihot",

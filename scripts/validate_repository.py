@@ -11,6 +11,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EXPECTED_SKILLS = {
+    "agent-cast",
     "aihot",
     "hv-analysis",
     "khazix-writer",
@@ -89,7 +90,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("Validated 6 skills, local links, README contracts, and AIHOT manifest.")
+    print("Validated 7 skills, local links, README contracts, and AIHOT manifest.")
     return 0
 
 

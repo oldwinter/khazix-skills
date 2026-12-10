@@ -9,7 +9,7 @@
 | Agent Skills | 保留 `Agent Skills`，指开放标准 |
 | Claude Code / Codex / OpenCode / OpenClaw | 品牌与 runtime 名称，保留原文 |
 | AI HOT / aihot.virxact.com | 产品名与域名，保留原文 |
-| neat-freak / hv-analysis / khazix-writer / aihot / storage-analyzer | skill 目录名与安装名，保留原文 |
+| agent-cast / leader / neat-freak / hv-analysis / khazix-writer / aihot / storage-analyzer | skill 目录名与安装名，保留原文 |
 | README.md / CLAUDE.md / AGENTS.md / docs/ | 文件名与路径，保留原文 |
 | API / REST API / MCP server / User-Agent | 协议、接口和配置术语，保留原文 |
 | JSON key / 函数名 / 变量名 / 命令 | 保留原文，不翻译 |

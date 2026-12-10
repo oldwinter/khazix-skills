@@ -8,9 +8,9 @@
 - 中文 fork：`https://github.com/oldwinter/khazix-skills`
 - 主要安装面：支持 Agent Skills 的工具直接安装单个 skill
 - 目标用户：希望直接使用中文 skill 的 Agent 用户
-- 用户安装后实际读取的入口文件：`<skill-name>/SKILL.md` 及其 `references/`、`scripts/` 和 `assets/`
+- 用户安装后实际读取的入口文件：`<skill-name>/SKILL.md` 及其 `references/`、`scripts/`、`assets/`、`scenes/`（如有）
 - 不应宣传为中文版安装的入口：任何仍指向上游仓库的安装 URL
-- 当前同步上游 commit：`cfa3436`（Linux 支持、挂载点修复与安装说明更新）
+- 当前同步上游 commit：`d7d6b2b20e6372e9be012d57897b7113d49b4f96`（新增 agent-cast，技能重写、测试搬迁与首页文案更新）
 
 ## 本地化目标
 
@@ -42,7 +42,7 @@
 
 ## README 中文安装区块
 
-README 必须说明这是社区维护 fork、当前同步的上游 commit，以及安装后会读取 `<skill-name>/SKILL.md` 和相邻资源。示例 URL 必须使用 `https://github.com/oldwinter/khazix-skills`。
+README 必须说明这是社区维护 fork、当前同步的上游 commit，以及安装后会读取 `<skill-name>/SKILL.md` 和相邻资源。中文目录表保留可扫的「安装名」列，并覆盖全部七个 skill。示例 URL 必须使用 `https://github.com/oldwinter/khazix-skills`。
 
 ## 同步后检查
 
@@ -51,9 +51,19 @@ README 必须说明这是社区维护 fork、当前同步的上游 commit，以�
 - README 安装 URL 指向中文 fork。
 - 新增 skill 的 `SKILL.md` 和引用路径完整。
 - 新增英文 user-facing 内容已中文化；上游已有中文内容不做无意义重写。
+- 上游验证：`python -B -m unittest discover -s tests -v`、`python -B scripts/validate-package.py`、`python -B tests/evals/neat-freak/validate.py`、`python -B tests/lint_agent_cast.py`。
+- fork 契约：`python3 scripts/validate_repository.py`。
+- `tests/test_repository_integrity.py` 跟随上游把 neat-freak 校验入口改为 `tests/evals/neat-freak/validate.py`。
 
 ## 项目特殊规则
 
 - 上游为中文优先项目；同步工作的重点是安装入口、运行时完整性和新增 skill 的中文可用性。
 - `README.md` 与 `README.en.md` 各自维护一种语言，不把两者合并成双语长文。
+- `README.en.md` 保持英文，只把本仓库安装 URL 和安装名清单改到 fork。
+- `agent-cast/README.md` 的安装命令、clone 地址和 Release 链接指向 fork；说明正文沿用上游中文。
+- 插件描述写在 `.claude-plugin/marketplace.json` 的 `plugins[].description`，使用简体中文。`owner.name` 仍是 `KKKKhazix`。
+- `neat-freak` 的 `description` 采用上游新的中文触发契约；`compatibility` 保留 fork 的中文说明，其中命令、路径和工具名不翻译。
+- `aihot/` 是上游镜像，内部链接和字节保持上游原样，不把镜像里的 GitHub 地址改成 fork。
+- 根目录 `AGENTS.md` 里的 `gh` 仓库参数指向上游维护仓库，不是用户安装入口，保持原样。
+- `hv-analysis/scripts/md_to_pdf.py` 同时保留 fork 的 HTML/CSS 转义、对比度修正和上游的 `split_meta`。
 - API path、参数、User-Agent、响应 schema 和命令保持原样。
