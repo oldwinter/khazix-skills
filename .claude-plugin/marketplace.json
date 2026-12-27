@@ -7,8 +7,8 @@
   "plugins": [
     {
       "name": "khazix-skills",
-      "description": "七个实用 Skill，涵盖多 Agent 协作、目标设定、调研、写作、项目收尾和磁盘分析。",
-      "version": "1.4.3",
+      "description": "Seven practical skills for multi-agent collaboration, goal setting, research, writing, project closeout and storage analysis.",
+      "version": "1.4.4",
       "source": "./",
       "strict": false,
       "skills": [
